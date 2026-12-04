@@ -25,7 +25,7 @@ No linter or formatter is configured.
 
 - **Project**: `atbapi/atbapi/` holds `settings.py`, `urls.py` (admin, `api/schema/`, `swagger/`, `redoc/` from drf-spectacular). The only app is `users/`.
 - **Auth**: `AUTH_USER_MODEL = 'users.CustomUser'` (extends `AbstractUser`, adds `email` as unique and three optional `ImageField`s: `image_small/medium/large`). Changing the user model after the initial migration is painful, so keep it in mind before altering it.
-- **REST layer**: DRF with `JWTAuthentication` as the only default authentication class (`rest_framework_simplejwt`; access token 1h, refresh 30d). `users/views.py` and `users/tests.py` are still empty stubs; the API surface so far is only the auto-generated schema docs. New endpoints will need views and URL routes added (there is no `users/urls.py` yet).
+- **REST layer**: DRF with `JWTAuthentication` as the only default authentication class (`rest_framework_simplejwt`; access token 1h, refresh 30d). API routes live in `users/urls.py`, included under `/api/`: `users/` (list, JWT-protected) and `token/`, `token/refresh/` (simplejwt). Demo data: `py manage.py seed_users` (idempotent, `--password` optional).
 - **Images**: `IMAGES_URL` / `IMAGES_ROOT` and `DJANGORESIZED_DEFAULT_*` settings exist for resizing uploads to WEBP, but nothing in the code uses them yet. The `django-resized` package is not installed.
 - **Database**: PostgreSQL hosted on Neon, configured directly in `DATABASES` in `settings.py`. Commands that touch the DB (`migrate`, `runserver`, `test`) need network access. `atbapi/db.sqlite3` is a leftover and is not used.
 - **CORS**: `CORS_ALLOW_ALL_ORIGINS = True`; `corsheaders` middleware is at the top of `MIDDLEWARE`.

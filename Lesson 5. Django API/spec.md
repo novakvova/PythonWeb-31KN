@@ -116,8 +116,13 @@ Lesson 5. Django API/          ← корінь під-проєкту (git-ре�
 | `/api/schema/` | OpenAPI-схема (SpectacularAPIView) |
 | `/swagger/` | Swagger UI (читає `/api/schema/`) |
 | `/redoc/` | ReDoc (читає `/api/schema/`) |
+| `/api/users/` | Список користувачів (GET, потрібен JWT) — `users/urls.py` |
+| `/api/token/` | Отримання пари access/refresh (POST, simplejwt) |
+| `/api/token/refresh/` | Оновлення access-токена (POST, simplejwt) |
 
-JWT-ендпоінти (`TokenObtainPairView`, `TokenRefreshView`) **не підключені**, хоча simplejwt встановлено. Прикладних ендпоінтів користувачів немає.
+Маршрути застосунку `users` підключено через `include('users.urls')` під префіксом `api/`. Ендпоінт списку має `permission_classes = [IsAuthenticated]` і виводить поля без пароля та зображень.
+
+Демо-дані: команда `py manage.py seed_users` створює трьох користувачів (ключ — email, повторний запуск не дублює).
 
 ## 8. Архітектурні рішення
 
@@ -143,8 +148,6 @@ JWT-ендпоінти (`TokenObtainPairView`, `TokenRefreshView`) **не під
 
 ## 10. Нереалізовано / наступні кроки
 
-- Підключити `TokenObtainPairView` / `TokenRefreshView` (`/api/token/`, `/api/token/refresh/`).
-- Створити `users/serializers.py`, `users/views.py`, `users/urls.py` і підключити їх у `atbapi/urls.py`.
 - Зареєструвати `CustomUser` в `users/admin.py`.
 - Написати тести в `users/tests.py`.
 - Реалізувати обробку зображень (small/medium/large) або прибрати `DJANGORESIZED_*`.
