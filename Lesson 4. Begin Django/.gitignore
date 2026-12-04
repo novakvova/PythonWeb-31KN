@@ -2,7 +2,9 @@
 # If you are using PyCharm # 
 # User-specific stuff
 .idea/
+.kilo/
 
+.venv/
 .env
 
 .venv/
